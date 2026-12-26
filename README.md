@@ -31,4 +31,4 @@ The spatial and baseline results are descriptive; they do not establish causalit
 ## Structure and next steps
 `notebooks/` contains the flagship analysis and embedded figures. `data/snapshots/` holds local ignored inputs and provenance. `docs/` holds portfolio material; [earlier engineering notes](docs/engineering-notes-2026-12-26.md) are a dated historical record. `taxi/`, `scripts/`, `dags/` and `tests/` contain independent pipeline work. Standalone figure exports can be added after review.
 
-Next: implement idempotent Airflow ingestion and quality gates, prototype a read-only Streamlit coverage and forecast view, and evaluate a constrained offline allocation replay against a fixed policy. None is represented here as live or validated. Local repository preparation is pending review; no push is implied.
+Next: implement idempotent Airflow ingestion and quality gates, prototype a read-only Streamlit coverage and forecast view, and evaluate a constrained offline allocation replay against a fixed policy. None is represented here as live or validated. For a synthetic local Airflow demo, see [airflow-local/AIRFLOW.md](airflow-local/AIRFLOW.md).
