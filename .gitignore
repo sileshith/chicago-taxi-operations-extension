@@ -1,0 +1,22 @@
+data/
+outputs/
+logs/
+airflow-home/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.csv
+*.log
+
+.ipynb_checkpoints/
+*.tmp
+*.pyc
+
+# Office temporary owner files
+~$*

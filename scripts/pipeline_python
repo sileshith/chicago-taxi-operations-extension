@@ -1,0 +1,4 @@
+#!/bin/sh
+# Preserve venv invocation when Airflow resolves TAXI_PIPELINE_PYTHON.
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+exec "$ROOT/.venv/bin/python" "$@"
