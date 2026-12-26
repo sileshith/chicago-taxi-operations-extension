@@ -33,3 +33,13 @@ docker compose down
 ## Before production
 
 Replace synthetic steps with partitioned ingestion and verified snapshot/aggregation work, with stable run IDs, idempotent retries, atomic outputs and provenance. Implement gates for schema, partition coverage, source/count drift, duplicate IDs, nulls and ranges; reconcile the unresolved 24,083 versus 24,883 missing-total count. Add alerting, ownership, secrets management, a durable metadata database and executor, monitoring, recovery tests and deployment controls. Full simulation, clean-environment reproduction and live deployment remain deferred.
+
+
+## Before connecting real data or unpausing
+
+Keep both DAGs paused until the following work is complete:
+
+- Replace the synthetic steps with authorized partitioned ingestion, verified snapshots and aggregation, and versioned publication. Add stable run IDs, idempotent retries, atomic outputs and provenance.
+- Implement and test real quality gates for schema, coverage, source/count drift, duplicate IDs, nulls and ranges. Reconcile the 24,083 versus 24,883 missing-total counts.
+- Configure secrets and storage, a durable metadata database and executor, ownership, monitoring, alerts, recovery and deployment controls; validate end to end in a clean environment.
+- Review source access and schedules, test backfills and reruns, and explicitly approve activation before unpausing. This demo does not connect real data or publish outputs.
