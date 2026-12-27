@@ -41,7 +41,7 @@ python3.11 -m venv .venv
 .venv/bin/jupyter notebook notebooks/chicago-taxi-operations-full-data.ipynb
 ```
 
-Supply the four aggregate Parquet files in `data/snapshots/mixed-aggregate-20261226-0413/` and the clean trip files listed in the provenance manifest. Large data files are gitignored. See the notebook and data status notes for paths.
+Supply the four aggregate Parquet files in `data/snapshots/mixed-aggregate-20261226-0413/` and the clean trip files listed in the provenance manifest. Large data files are gitignored. See the notebook for paths.
 
 ## Data and Limitations
 
