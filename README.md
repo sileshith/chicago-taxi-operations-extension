@@ -10,7 +10,7 @@ This project takes the original DAT 490 Quad Analytics capstone (sampled data) a
 
 Key results:
 - Community area 8 accounts for ~21.2% of all pickups (2.07M trips).
-- Simple chronological baselines achieve pickup WAPE of 32.3% (validation) and 27.4% (test).
+- A 2024 area-weekday-hour mean achieves pickup WAPE of 32.4% (validation) and 27.4% (test).
 - A pickup-area mean model for trip totals improves MAE by ~$7 over a global mean on both validation and test.
 - 275,650 trips have unknown pickup area; an unresolved 800-record gap remains in null trip totals.
 
@@ -28,7 +28,7 @@ Sileshi Hirpa independently extended the DAT 490 Quad Analytics capstone by Abdu
 | Time span | Jan 2024 – Jun 2025 (18 months) |
 | Unknown pickup area | 275,650 trips |
 | Top community area (8) | 2,072,058 pickups (~21.2%) |
-| Pickup WAPE (val / test) | 32.3% / 27.4% (baselines) |
+| Pickup WAPE (val / test) | 32.4% / 27.4% (area-weekday-hour mean) |
 | Trip-total MAE improvement | ~$7 vs global mean |
 
 Counts reflect City-reported completed trips only.
