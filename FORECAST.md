@@ -18,4 +18,18 @@ for m in 2024-{01..12} 2025-{01..06}; do roots+=("data/snapshots/$m/$RUN_ID"); d
 If run IDs differ, supply the 18 root paths individually. The command verifies completion and checksums, rejects missing or duplicate months, and refuses an existing output directory. It writes predictions.parquet, metrics.parquet and provenance.json there. Incomplete output directories after failures are retained; choose a new name, do not silently replace one.
 
 ## Verified so far
-Unit tests exercised the split boundaries, frozen cutoff and rejection of missing snapshots. An integration test used 18 one-row mocked monthly snapshots to exercise ingestion, output generation and refusal to replace output. No full-data forecast or real metrics have been run. These tests do not establish historical data availability or production readiness.
+Unit tests exercised the split boundaries, frozen cutoff and rejection of missing snapshots. An integration test used 18 one-row mocked monthly snapshots to exercise ingestion, output generation and refusal to replace output. These tests used synthetic data only. No full-data output from the `taxi.forecast` command is included in this repository. The tests do not establish historical data availability or production readiness.
+
+## Full-data baseline results
+The notebook `notebooks/chicago-taxi-operations-full-data.ipynb` scores three simple baselines on the full 2026-12-26 snapshot, using the same split dates. It runs its own queries and does not call `taxi.forecast`. Fixed means are fitted on 2024 only. The weekly lag uses the observed count from the same area and hour one week earlier.
+
+| Split | Baseline | MAE | RMSE | WAPE |
+|---|---|---|---|---|
+| Validation | 2024 area mean | 6.16 | 22.17 | 73.5% |
+| Validation | 2024 area-weekday-hour mean | 2.72 | 9.84 | 32.4% |
+| Validation | Last week, same area-hour | 2.70 | 9.78 | 32.3% |
+| Test | 2024 area mean | 7.14 | 26.45 | 65.7% |
+| Test | 2024 area-weekday-hour mean | 2.98 | 11.39 | 27.4% |
+| Test | Last week, same area-hour | 3.43 | 12.83 | 31.6% |
+
+The weekly lag has a slight lead on validation, while the area-weekday-hour mean has the lowest error on test. MAE and RMSE are in pickups per area-hour. Area-hours with no reported trips are counted as zero, and unknown pickup areas are excluded.
