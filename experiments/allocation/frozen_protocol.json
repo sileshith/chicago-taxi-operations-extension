@@ -1,0 +1,13 @@
+{
+  "frozen_utc": "2026-12-26T14:20:35+00:00",
+  "selected_forecast": "blend_4w_0.5",
+  "validation_report_sha256": "38299fc4840bfefaa3e7495b00ca4c9941847ad6c7d3e5273ac97a719ca200cc",
+  "fingerprint": {
+    "config": "50a26b369c291cf4a768517843a553b9330652865e596476522ab1d3bb8028d7",
+    "dayahead.py": "a4db2d151c4993dca587b6638beb7a234d615f2f679c5591398ec8f9b54c3bd7",
+    "dispatch_sim.py": "b48be7821f3c82faa16972fefb0cd82dbd984558b74180b1a2f8e168062059c3",
+    "paired.py": "337070eb4dba94b6e478f0b2ca50f58be5145a3339f13772496481a1d70372e8",
+    "switchback.py": "b78198a4e512aac6f39adfdb20389b57cf3cd6806e25c0c7d66a8a94a51b89e2",
+    "experiment.py": "5ab4e89422ef55b4f6666b25b6ba3bee592487f3aac70ce2a25b1f2badaa7941"
+  }
+}

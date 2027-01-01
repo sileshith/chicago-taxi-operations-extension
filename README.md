@@ -12,13 +12,14 @@ Key results:
 - Community area 8 accounts for ~21.2% of all pickups (2.07M trips).
 - A 2024 area-weekday-hour mean achieves pickup WAPE of 32.4% (validation) and 27.4% (test).
 - A pickup-area mean model for trip totals improves MAE by ~$7 over a global mean on both validation and test.
-- 275,650 trips have unknown pickup area; an unresolved 800-record gap remains in null trip totals.
+- 275,650 trips have unknown pickup area; 24,083 have no trip total.
+- A day-ahead forecast cut test WAPE to 24.2% (2024 profile: 27.4%), but in **simulation** it did not serve more requests: -0.07 pp, 95% CI [-0.13, -0.01]. See [the allocation experiment](experiments/allocation/README.md).
 
-The notebook, aggregates, and documentation form a reproducible foundation. The Airflow orchestration, Streamlit app, and allocation simulation are designed but not yet deployed. This is an independent extension; original team materials are untouched.
+The notebook, aggregates, and documentation form a reproducible foundation. The allocation simulation, a local read-only app, and an Airflow analysis workflow run locally. Nothing is deployed, and no field experiment has been run. This is an independent extension; original team materials are untouched.
 
 ## Attribution
 
-Sileshi Hirpa independently extended the DAT 490 Quad Analytics capstone by Abdulrahman Kittaneh, Nardos Haile, Spartakus Kaviani, and Sileshi Hirpa. The original team worked with a sample. This repository is not a team-authored full-data submission.
+Sileshi Hirpa independently extended the DAT 490 Quad Analytics capstone by Abdulrahman Kittaneh, Nardos Haile, Spartakus Kaviani, and Sileshi Hirpa. The original team worked with a sample. This repository is not a team-authored full-data submission. The full-data rebuild, pipeline, app, allocation simulation, and field-test design are independent additions.
 
 ## Results at a Glance
 
@@ -46,17 +47,19 @@ Supply the four aggregate Parquet files in `data/snapshots/mixed-aggregate-20261
 ## Data and Limitations
 
 Source: City of Chicago Taxi Trips. The source is mutable, timestamps are rounded to 15 minutes, and some locations are suppressed.  
-Null trip totals: 24,083 verified (earlier count 24,883; 800-record gap unresolved).  
+Null trip totals: 24,083, recounted from the clean trip files. An earlier note of 24,883 was likely a transcription error.  
 Results are descriptive. They do not establish causality or measured operational benefit.
 
 ## Structure and Next Steps
 
 - `notebooks/` — flagship analysis  
 - `docs/` — portfolio deck and materials  
+- `experiments/allocation/` — simulated policy comparison, frozen protocol, results, and field-test design  
+- `taxi/`, `dags/`, `tests/` — pipeline, simulator, app, workflows, and tests  
 - `airflow-local/` — synthetic Airflow demo (see `AIRFLOW.md`)  
 - `data/snapshots/` — local ignored inputs  
 
-**Next:** idempotent Airflow ingestion with real data-quality gates, read-only Streamlit view, and constrained allocation replay. None of these are live or validated in this repository.
+**Next:** idempotent Airflow ingestion with real data-quality gates, and a stronger dispatch policy worth testing in simulation. Neither is live or validated in this repository.
 
 ## Local Airflow Demo
 

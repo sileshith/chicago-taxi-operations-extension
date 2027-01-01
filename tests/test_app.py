@@ -40,5 +40,27 @@ class AppTest(unittest.TestCase):
         for value in ("2024-01", "2026-01-01", "baseline", "2.5", "historical", "SIMULATED"):
             self.assertIn(value, page)
 
+class ExperimentViewTest(unittest.TestCase):
+    def report(self):
+        x = {"control": 77.0, "treatment": 77.5, "estimate": 0.5, "ci": [0.1, 0.9]}
+        f = {"mae": 1.0, "wape": 0.3}
+        return {"simulated": True, "split": "validation", "period": ["2025-01-01", "2025-04-01"], "replications": 2,
+                "decision": "HOLD: <b>test</b>", "primary": x, "secondary_fleets": {"70": x},
+                "config": {"simulation": {"primary_fleet": 100}}, "reference": {"perfect_foresight_vs_control": x},
+                "guardrails": {"low_volume_fulfilment_pp": x, "empty_minutes_per_served_trip": x},
+                "forecast_benchmark": {k: f for k in ("control_2024_profile", "last_week_same_hour", "treatment_forecast")}}
+
+    def test_view_is_labelled_simulated_and_escaped(self):
+        root = Path("data/test-app") / uuid4().hex
+        root.mkdir(parents=True)
+        (root / "report.json").write_text(json.dumps(self.report()))
+        page = render_page(experiment=root)
+        self.assertIn("Allocation experiment • SIMULATED", page)
+        self.assertIn("+0.50 pp", page)
+        self.assertIn("HOLD: &lt;b&gt;test", page)
+        (root / "report.json").write_text(json.dumps({**self.report(), "simulated": False}))
+        self.assertIn("not labelled as simulated", render_page(experiment=root))
+        self.assertNotIn("Allocation experiment", render_page())
+
 if __name__ == "__main__":
     unittest.main()

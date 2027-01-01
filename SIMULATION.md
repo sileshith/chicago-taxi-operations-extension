@@ -13,3 +13,6 @@ After a completed forecast output exists, run from the repository root with an i
 The value 100 is an example, not a measured fleet. Outputs are allocation.parquet, summary.parquet and provenance.json, all explicitly simulated. The command validates the grid, conserves the fleet, hashes the forecast input and refuses an existing output directory. Incomplete output after a failure is retained and must not be silently replaced.
 
 Synthetic tests checked allocation arithmetic, zero-weight ties, accounting and output refusal on a full synthetic grid. No real-data allocation comparison has been executed.
+
+## Newer simulation
+`experiments/allocation/` holds a later comparison that was run on real trip records. It adds travel time, vehicle carryover and paired inference. The module described above remains unrun on real data.

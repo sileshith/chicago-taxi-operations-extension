@@ -1,0 +1,36 @@
+{
+  "version": "allocation-v1",
+  "aggregate_dir": "data/snapshots/mixed-aggregate-20261226-0413",
+  "splits": {
+    "train": ["2024-01-01", "2025-01-01"],
+    "validation": ["2025-01-01", "2025-04-01"],
+    "test": ["2025-04-01", "2025-07-01"]
+  },
+  "forecast": {
+    "lag_days": 1,
+    "sensitivity_lag_days": 35,
+    "level_window_days": 28,
+    "same_slot_weeks": [4, 8],
+    "blend_weights": [0.25, 0.5, 0.75]
+  },
+  "simulation": {
+    "fleet_share_of_trips": 0.20,
+    "primary_fleet": 100,
+    "secondary_fleets": [70, 140],
+    "within_area_minutes": 4.0,
+    "max_pickup_minutes": 12.0,
+    "max_reposition_minutes": 60.0,
+    "max_trip_seconds": 7200,
+    "default_trip_seconds": 960,
+    "replications": 20,
+    "base_seed": 20261226
+  },
+  "analysis": {
+    "alpha": 0.05,
+    "minimum_meaningful_effect_pp": 1.0,
+    "guardrail_low_volume_margin_pp": 1.0,
+    "guardrail_empty_minutes_margin_pct": 5.0,
+    "bootstrap_draws": 5000
+  },
+  "field_design": {"power": 0.80, "aa_runs": 2000}
+}

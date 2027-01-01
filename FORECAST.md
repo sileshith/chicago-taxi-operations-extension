@@ -33,3 +33,5 @@ The notebook `notebooks/chicago-taxi-operations-full-data.ipynb` scores three si
 | Test | Last week, same area-hour | 3.43 | 12.83 | 31.6% |
 
 The weekly lag has a slight lead on validation, while the area-weekday-hour mean has the lowest error on test. MAE and RMSE are in pickups per area-hour. Area-hours with no reported trips are counted as zero, and unknown pickup areas are excluded.
+
+The rolling day-ahead forecast in `taxi/dayahead.py` is separate from this module and was scored on full data. See `experiments/allocation/README.md`.

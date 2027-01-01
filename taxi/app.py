@@ -29,7 +29,27 @@ def freshness(folder):
     rows = [(s.get("month"), s.get("rows"), s.get("completed_at")) for s in snaps]
     return table(["Month", "Rows", "Snapshot completed (UTC)"], rows)
 
-def render_page(aggregate=None, forecast=None, simulation=None, area=1, split="test"):
+def experiment_section(folder):
+    """Allocation experiment view. Every policy number shown here is simulated."""
+    r = json.loads((Path(folder) / "report.json").read_text())
+    if not r.get("simulated"):
+        raise ValueError("Experiment report is not labelled as simulated")
+    def row(name, x, unit):
+        return (name, f"{x['control']:.2f}", f"{x['treatment']:.2f}", f"{x['estimate']:+.2f} {unit}", f"{x['ci'][0]:+.2f} to {x['ci'][1]:+.2f}")
+    g, fleet = r["guardrails"], r["config"]["simulation"]["primary_fleet"]
+    rows = [row(f"Requests served, fleet {fleet} (primary)", r["primary"], "pp")]
+    rows += [row(f"Requests served, fleet {k}", v, "pp") for k, v in r["secondary_fleets"].items()]
+    rows += [row("Served outside 10 busiest areas (guardrail)", g["low_volume_fulfilment_pp"], "pp"),
+             row("Empty minutes per served trip (guardrail)", g["empty_minutes_per_served_trip"], "min"),
+             row("Reference: hourly demand known in advance", r["reference"]["perfect_foresight_vs_control"], "pp")]
+    b = r["forecast_benchmark"]
+    scores = [(k.replace("_", " "), f"{b[k]['mae']:.2f}", f"{b[k]['wape']:.1%}") for k in ("control_2024_profile", "last_week_same_hour", "treatment_forecast")]
+    return "".join([f"<p>Selected output: <code>{esc(folder)}</code> ({esc(r['split'])}, {esc(r['period'][0])} to {esc(r['period'][1])}, {esc(r['replications'])} paired runs)</p>",
+        f"<p><strong>{esc(r['decision'])}</strong></p>",
+        table(["Simulated outcome", "Control: 2024 pattern", "Treatment: forecast", "Difference", "95% interval"], rows),
+        "<h3>Forecast accuracy on recorded pickups</h3>", table(["Forecast", "MAE", "WAPE"], scores)])
+
+def render_page(aggregate=None, forecast=None, simulation=None, area=1, split="test", experiment=None):
     if area not in range(1, 78) or split not in ("validation", "test"):
         raise ValueError("Invalid area or split")
     con = duckdb.connect()
@@ -67,7 +87,11 @@ def render_page(aggregate=None, forecast=None, simulation=None, area=1, split="t
         else:
             parts.append("<p>No simulation output selected.</p>")
         parts.append("</section>")
-    except (OSError, ValueError, duckdb.Error, json.JSONDecodeError) as exc:
+        if experiment:
+            parts.append("<section><h2>Allocation experiment • SIMULATED</h2><p class='note'>One hypothetical fleet, assumed size, reported trips as requests. Not a field experiment and not evidence of real operational impact.</p>")
+            parts.append(experiment_section(experiment))
+            parts.append("</section>")
+    except (OSError, ValueError, KeyError, duckdb.Error, json.JSONDecodeError) as exc:
         parts.append(f"<p class='note'>Cannot read selected output: {esc(exc)}</p></section>")
     finally:
         con.close()
@@ -79,6 +103,7 @@ def main():
     parser.add_argument("--aggregate", type=Path)
     parser.add_argument("--forecast", type=Path)
     parser.add_argument("--simulation", type=Path)
+    parser.add_argument("--experiment", type=Path)
     parser.add_argument("--port", type=int, default=8501)
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
@@ -93,7 +118,7 @@ def main():
             try:
                 area = int(params.get("area", ["1"])[0])
                 split = params.get("split", ["test"])[0]
-                page = render_page(args.aggregate, args.forecast, args.simulation, area, split).encode()
+                page = render_page(args.aggregate, args.forecast, args.simulation, area, split, args.experiment).encode()
             except ValueError:
                 self.send_error(400, "Invalid filter")
                 return
